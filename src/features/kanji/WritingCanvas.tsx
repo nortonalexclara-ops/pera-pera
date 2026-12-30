@@ -21,6 +21,9 @@ interface WritingCanvasProps {
   // de ne pas laisser ce bouton tout en bas de la page, hors champ sur
   // iPad/mobile sans défiler. Ignoré par les autres appelants.
   extraTools?: ReactNode
+  // Modèle affiché en fond de la zone de dessin, pour repasser dessus (voir
+  // KanaSheet.tsx) — sous le canevas d'encre, qui est transparent.
+  guide?: ReactNode
 }
 
 type Tool = 'pen' | 'eraser'
@@ -54,6 +57,7 @@ export default function WritingCanvas({
   grid = false,
   onStrokesChange,
   extraTools,
+  guide,
 }: WritingCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -277,6 +281,7 @@ export default function WritingCanvas({
         </div>
       </div>
       <div className={`writing-canvas__surface${grid ? ' writing-canvas__surface--grid' : ''}`} ref={wrapRef}>
+        {guide}
         <canvas
           ref={canvasRef}
           className={`writing-canvas__ink writing-canvas__ink--${tool}`}

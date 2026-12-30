@@ -6,6 +6,7 @@ import PageTransition from '../../components/ui/PageTransition'
 import AmbientGlow from '../../components/ui/AmbientGlow'
 import { CONTENT_OPTIONS, CONTENT_TO_MODE, DEFAULT_CONTENT_OPTION } from '../dashboard/sessionOptions'
 import type { KanaScript } from './mockKana'
+import KanaChart from './KanaChart'
 // Réutilise les classes déjà construites pour la séance personnalisée
 // (étiquettes, bouton principal) — même esprit d'écran, pas de nouveau
 // vocabulaire visuel à apprendre.
@@ -73,6 +74,8 @@ export default function KanaSetup() {
             <ListChecks size={17} strokeWidth={2} />
           </button>
         </div>
+
+        <KanaChart />
       </div>
     </PageTransition>
   )

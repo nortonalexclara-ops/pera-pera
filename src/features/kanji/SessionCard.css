@@ -441,6 +441,18 @@
   stroke-linejoin: round;
 }
 
+/* Kana (voir KanaStrokeSteps.tsx) : formes pleines en 1024×1024 — le
+   simple contour ci-dessus, pensé pour les 109×109 des kanjis, y était
+   presque invisible. */
+.stroke-order__step.stroke-order__step--kana path {
+  fill: var(--color-text-muted);
+  stroke: none;
+}
+
+.stroke-order__step.stroke-order__step--kana path.is-current {
+  fill: var(--color-accent-dark);
+}
+
 .stroke-order__step-number {
   position: absolute;
   bottom: 1px;

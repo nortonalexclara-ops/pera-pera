@@ -260,12 +260,38 @@ const EXAMPLES: Record<string, KanaExample> = {
   "ポ": { word: "ポケット", meaning: "poche" },
 }
 
+// La source découpe en plusieurs morceaux les traits à boucle : sans ce
+// recollage, の comptait "2 traits" au lieu d'un, etc. Valeurs = premier et
+// dernier morceau (base 0) formant UN seul trait, vérifiées caractère par
+// caractère à l'affichage.
+const SPLIT_STROKES: Record<string, [number, number]> = {
+  あ: [2, 3], お: [1, 2], す: [1, 2], な: [3, 4], ぬ: [1, 3], ね: [1, 2], の: [0, 1], は: [2, 3],
+  ほ: [3, 4], ま: [2, 3], み: [0, 1], む: [1, 2], め: [1, 2], よ: [1, 2], る: [0, 1],
+}
+
+function joinSplitStrokes(character: string, paths: string[]): string[] {
+  // NFD sépare ゛/゜ : ず, ば, ぱ… ont le même découpage que す, は.
+  const split = SPLIT_STROKES[character.normalize('NFD')[0]]
+  if (!split) return paths
+  const [from, to] = split
+  return [...paths.slice(0, from), paths.slice(from, to + 1).join(' '), ...paths.slice(to + 1)]
+}
+
+// Cas inverse pour ヲ : la source soude le 1er trait (barre du haut) et le
+// 3e (grande courbe) en une seule forme. Même contour, coupé en deux au
+// niveau de l'angle intérieur, et replacé dans le bon ordre.
+KATAKANA_STROKES['ヲ'] = [
+  'M731 119C729 119 726 119 724 120C656 135 591 162 521 174C419 191 313 203 211 211C189 213 203 225 208 230C246 264 305 263 354 253C456 231 557 200 660 190L829 198C832 173 766 120 731 119Z',
+  KATAKANA_STROKES['ヲ'][1],
+  'M660 190C695 187 708 228 703 256C699 286 690 342 666 416C653 450 653 450 647 467C609 564 545 685 437 823C329 959 368 946 467 847C540 774 609 695 659 605C717 503 747 391 787 282C797 252 825 229 829 198Z',
+]
+
 export const mockHiraganaList: Kana[] = KANA_TABLE.map(([hiragana, , romaji], i) => ({
   id: `hira-${i}`,
   script: 'hiragana',
   character: hiragana,
   romaji,
-  strokePaths: HIRAGANA_STROKES[hiragana] ?? [],
+  strokePaths: joinSplitStrokes(hiragana, HIRAGANA_STROKES[hiragana] ?? []),
   example: EXAMPLES[hiragana],
 }))
 

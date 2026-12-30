@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import SpeakButton from '../../components/ui/SpeakButton'
 import CardLoopShell from '../kanji/CardLoopShell'
+import KanaStrokeSteps from './KanaStrokeSteps'
 import { mockHiraganaList, mockKatakanaList, type Kana, type KanaScript } from './mockKana'
 import { useProfileStore } from '../profile/profileStore'
 import { getMasteredIds, setMastered, getReviewIds } from '../../db/mastery'
@@ -104,20 +105,7 @@ export default function KanaCardLoop({ scripts, contentMode = 'mix', continueLab
         kana.strokePaths.length > 0 && (
           <div className="stroke-order-panel">
             <p className="flip-card__label">Ordre des traits</p>
-            <div className="stroke-order__steps">
-              {kana.strokePaths.map((_, i) => (
-                <div key={i} className="stroke-order__step">
-                  {/* Espace de coordonnées 1024×1024 (source animCJK) —
-                      différent des 109×109 des kanjis, voir mockKana.ts. */}
-                  <svg viewBox="0 0 1024 1024">
-                    {kana.strokePaths.slice(0, i + 1).map((d, j) => (
-                      <path key={j} d={d} />
-                    ))}
-                  </svg>
-                  <span className="stroke-order__step-number">{i + 1}</span>
-                </div>
-              ))}
-            </div>
+            <KanaStrokeSteps kana={kana} />
           </div>
         )
       }

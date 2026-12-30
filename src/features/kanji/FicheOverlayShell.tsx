@@ -14,8 +14,10 @@ export default function FicheOverlayShell({
   ariaLabel,
   onClose,
   children,
+  backLabel = 'Retour à la séance',
 }: {
   ariaLabel: string
+  backLabel?: string
   onClose: () => void
   children: ReactNode
 }) {
@@ -40,7 +42,7 @@ export default function FicheOverlayShell({
         <header className="kanji-fiche__header">
           <button type="button" className="btn-link" onClick={onClose}>
             <ArrowLeft size={18} strokeWidth={1.75} />
-            Retour à la séance
+            {backLabel}
           </button>
         </header>
         {children}
